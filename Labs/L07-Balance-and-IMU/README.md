@@ -1,4 +1,4 @@
-# Lab 07: Balance and the IMU
+# Lab 07: Balance, Recovery and Motion Refinement
 
 **Problem.** How well does the robot hold itself together when the ground tilts or someone picks it up? This lab focused on the 6-DOF IMU and how its readings feed back into posture.
 

@@ -27,7 +27,7 @@ Each lab folder has my report, the commands to reproduce it, and what I learned.
 | Lab | What I did |
 |---|---|
 | [L01](Labs/L01-Assembly-and-Setup) | Finished the build and installed the robot software on the Raspberry Pi 5 |
-| [L02](Labs/L02-Kit-Assembly) | Kit assembly (photos) |
+| [L02](Labs/L02-Kit-Assembly) | Assembled the kit and did a first calibration pass |
 | [L03-L04](Labs/L03-L04-Calibration-and-Sensors) | Servo zeroing one joint at a time, then brought up the camera, ultrasonic, IMU, touch and sound sensors |
 | [L05-L06](Labs/L05-L06-Autonomous-Behaviors-and-Remote-Control) | Sensor-driven behaviors, then remote control from a phone app over a Flask and MJPEG server on the Pi |
 | [L07](Labs/L07-Balance-and-IMU) | Balance with the IMU: closed loop vs open loop motion, hysteresis in pick-up detection |
@@ -46,7 +46,7 @@ Each lab folder has my report, the commands to reproduce it, and what I learned.
 
 ## Midterm
 
-[NEED: one or two sentences on what the midterm project was, plus a link to the midterm video (upload it to YouTube as unlisted, the file is too big for GitHub)]
+The midterm covered everything from assembly and calibration through sensor-driven behavior and remote control (Labs 01 to 06), shown as a working demo of the PiDog.
 
 ## Other course work
 

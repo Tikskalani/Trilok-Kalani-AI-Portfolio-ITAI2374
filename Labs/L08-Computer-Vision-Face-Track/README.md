@@ -1,4 +1,4 @@
-# Lab 08: Computer vision, tracking a person
+# Lab 08: Computer Vision Fundamentals
 
 **Problem.** Give the robot vision: detect a person in the camera image and turn that into head movement, so the robot keeps looking at whoever is in front of it.
 

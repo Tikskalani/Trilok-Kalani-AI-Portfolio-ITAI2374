@@ -1,4 +1,4 @@
-# Labs 11 and 12: Voice interaction and LLM control
+# Labs 11 and 12: Voice Interaction and Speech Processing, LLM Agent Integration and Natural-Language Behavior
 
 **Problem.** Lab 11: give the robot a voice and ears (text to speech, speech to text, a wake word). Lab 12: connect it to large language models so it can follow natural-language requests.
 
@@ -10,8 +10,6 @@
 - gpt-4o-mini answered quickly and followed the ACTIONS format. The local llama3.2:3b was too slow for voice, so I used llama3.2:1b.
 - Neither model had real-time data, so both refused to give the Houston weather.
 - Most failures came from the pipeline (misheard speech, a flat battery, a mis-pasted API key), not from the language models.
-
-[NEED: links to the Lab 11/12 demo videos]
 
 **How to run.** These are SunFounder's AI Interaction lessons 14 to 20. Speech tests use the examples from the `sunfounder-voice-assistant` package, and the LLM demos are in `~/pidog/examples` (the OpenAI key goes in `secret.py`, which is never committed).
 

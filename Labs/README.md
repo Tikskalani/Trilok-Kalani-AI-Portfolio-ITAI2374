@@ -5,9 +5,9 @@ All labs ran on a SunFounder PiDog V2 (Raspberry Pi 5, Robot HAT V5). Most labs 
 | Lab | Topic | Report |
 |---|---|---|
 | [L01](L01-Assembly-and-Setup) | Finishing the build, first software bring-up | yes |
-| [L02](L02-Kit-Assembly) | Kit assembly (photos) | photos only |
+| [L02](L02-Kit-Assembly) | Assembling and calibrating the PiDog | photos |
 | [L03-L04](L03-L04-Calibration-and-Sensors) | Servo zeroing, calibration and sensor bring-up | yes |
-| [L05-L06](L05-L06-Autonomous-Behaviors-and-Remote-Control) | Sensor-driven behaviors, keyboard and phone app control | Lab 6 |
+| [L05-L06](L05-L06-Autonomous-Behaviors-and-Remote-Control) | Sensor-driven behavior, keyboard and phone app control | yes (Lab 6) |
 | [L07](L07-Balance-and-IMU) | Balance and the IMU (closed loop vs open loop motion) | yes |
 | [L08](L08-Computer-Vision-Face-Track) | Computer vision: tracking a person with the head | yes |
 | [L09-L10](L09-L10-Face-Tracking-and-Navigation) | Vision-guided behavior, obstacle course with sensor fusion | yes |

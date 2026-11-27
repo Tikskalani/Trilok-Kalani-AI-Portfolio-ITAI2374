@@ -1,4 +1,4 @@
-# Lab 01: Assembly and first software bring-up
+# Lab 01: Robotics Hardware and Software Introduction
 
 **Problem.** Get the PiDog from a box of parts to a robot that runs code.
 

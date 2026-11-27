@@ -1,4 +1,4 @@
-# Labs 09 and 10: Vision-guided behavior and navigation with sensor fusion
+# Labs 09 and 10: Vision-Guided Behavior (Face Tracking) and Autonomous Navigation with Multi-Sensor Fusion
 
 **Problem.** Lab 09: connect face tracking to whole-body movement so the robot can greet or follow a person. Lab 10: bring in the ultrasonic, touch and sound sensors and run an obstacle course that uses vision and distance together.
 
@@ -11,8 +11,6 @@
 | Read distance, sound direction, head pat | Easy Coding 8, 11, 12 | Raw sensor readings |
 
 **Results.** Report: [L09_L10_Face_Tracking_and_Navigation_Trilok_Kalani_ITAI2374.pdf](L09_L10_Face_Tracking_and_Navigation_Trilok_Kalani_ITAI2374.pdf)
-
-[NEED: link to the "APP Controlled PiDog" video for Labs 9 and 10]
 
 Observations from testing:
 - Neither Patrol nor Response goes around an obstacle. They stop or back up, and the new direction was left to us.

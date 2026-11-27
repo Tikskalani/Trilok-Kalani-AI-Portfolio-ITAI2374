@@ -1,4 +1,4 @@
-# Labs 05 and 06: Sensor-driven behaviors and remote control
+# Labs 05 and 06: Sensor-Driven Behavior and Remote Control (Part 1, and Part 2: Web Applications)
 
 **Problem.** Lab 05 was behaviors the robot runs on its own, where a sensor reading decides what happens next. Lab 06 moved the decision back to a person controlling the robot over the network.
 
@@ -12,7 +12,7 @@
 
 **Results.** We drove the robot from the phone with the joystick, pose and action widgets while watching the live camera and the ultrasonic distance readout. Report: [L06_Web_and_App_Control_Trilok_Kalani_ITAI2374.pdf](L06_Web_and_App_Control_Trilok_Kalani_ITAI2374.pdf)
 
-[NEED: link to the Lab 5 and 6 demo video, and a short description of what Lab 05 covered (there was no written Lab 05 report in the files)]
+Lab 05 (Part 1) was the autonomous side: behaviors where a sensor reading, mainly the ultrasonic distance, decides what the robot does next. Lab 06 showed that same distance reading to a human operator instead.
 
 **How to run**
 

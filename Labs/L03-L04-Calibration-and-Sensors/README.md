@@ -1,4 +1,4 @@
-# Labs 03 and 04: Servo calibration and sensor bring-up
+# Labs 03 and 04: Foundational Motion and Action Control (Part 1, and Part 2: Sensors, Lights and Interactive Shells)
 
 **Problem.** After Lab 01 the stance was uneven. Lab 03 had to fix the joint calibration, and Lab 04 had to bring the sensors online. The two depended on each other: sensor readings only make sense when the robot stands in a repeatable posture.
 

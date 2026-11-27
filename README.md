@@ -20,9 +20,33 @@ Results: [NEED: one line with your strongest real result, e.g. number of request
 
 [Open the Capstone-Boxy folder](Capstone-Boxy)
 
-## ITAI 2374 labs
+## Labs
 
-[NEED: list of labs once the files are uploaded, one line each with a link to its folder]
+Each lab folder has my report, the commands to reproduce it, and what I learned. The labs build on each other and lead up to the capstone.
+
+| Lab | What I did |
+|---|---|
+| [L01](Labs/L01-Assembly-and-Setup) | Finished the build and installed the robot software on the Raspberry Pi 5 |
+| [L02](Labs/L02-Kit-Assembly) | Kit assembly (photos) |
+| [L03-L04](Labs/L03-L04-Calibration-and-Sensors) | Servo zeroing one joint at a time, then brought up the camera, ultrasonic, IMU, touch and sound sensors |
+| [L05-L06](Labs/L05-L06-Autonomous-Behaviors-and-Remote-Control) | Sensor-driven behaviors, then remote control from a phone app over a Flask and MJPEG server on the Pi |
+| [L07](Labs/L07-Balance-and-IMU) | Balance with the IMU: closed loop vs open loop motion, hysteresis in pick-up detection |
+| [L08](Labs/L08-Computer-Vision-Face-Track) | Person tracking with vilib: centering loop, dead zone, sound plus vision fusion |
+| [L09-L10](Labs/L09-L10-Face-Tracking-and-Navigation) | Vision-guided greeting and an obstacle course using camera and ultrasonic together |
+| [L11-L12](Labs/L11-L12-Voice-and-LLM-Agents) | Text to speech, speech to text and wake word, then local vs cloud LLMs driving the robot |
+
+## Assignments
+
+| | |
+|---|---|
+| [A01](Assignments/A01-Robotics-Glossary) | Robotics glossary, 26 terms with PiDog examples |
+| [A02](Assignments/A02-Robot-Sensors-Boston-Dynamics-Spot) | Sensors and actuators of Boston Dynamics Spot |
+| [A03](Assignments/A03-Raspberry-Pi-5-Hardware) | Raspberry Pi 5 hardware (report plus group presentation) |
+| [A04](Assignments/A04-Robot-HAT-Hardware) | Robot HAT V5 hardware (report plus group presentation) |
+
+## Midterm
+
+[NEED: one or two sentences on what the midterm project was, plus a link to the midterm video (upload it to YouTube as unlisted, the file is too big for GitHub)]
 
 ## Other course work
 
@@ -37,7 +61,8 @@ Results: [NEED: one line with your strongest real result, e.g. number of request
 Trilok-Kalani-AI-Portfolio-ITAI2374/
 ├── README.md            this page
 ├── Capstone-Boxy/       final project: code, tests, setup guide, results
-└── Labs/                ITAI 2374 lab work, one folder per lab
+├── Labs/                one folder per lab: report, commands, photos
+└── Assignments/         written assignments and the code for their figures
 ```
 
 ## Contact

@@ -67,7 +67,7 @@ Testing:
 - 64 automated tests (pytest) and a clean ruff lint check. Latest run: see `results/test_results.txt`.
 - A pre-flight check (`sudo python3 -m buddy check`) that tests each part of the robot before a demo.
 
-[NEED: add 2 or 3 real photos or screenshots from the robot demo here, plus a link to a short demo video]
+[NEED: add 2 or 3 real photos or screenshots from the robot demo here]
 
 [NEED: numbers from a real session log. Run `python3 -m buddy.report data/logs/<session file>` on the robot and paste the output, for example number of requests, average steps per request and average response time]
 

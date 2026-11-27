@@ -16,7 +16,7 @@ This repository is my portfolio for ITAI 2374 (Robotics). Most of the work here 
 
 You say "hey Boxy" and give it a goal. A language model agent picks from 27 tools (move, walk, look, describe the camera view, weather, remember, invent a trick, guard the room and more), runs them on the robot, reads each result and decides the next step. A safety layer controls every servo move, and classmates can follow along on a watch-only dashboard link.
 
-Results: [NEED: one line with your strongest real result, e.g. number of requests handled in the demo, or average response time from the session report]
+Results: tested on the real robot in class with voice commands, camera descriptions, live weather, memory, reminders and guard mode, backed by 64 automated tests.
 
 [Open the Capstone-Boxy folder](Capstone-Boxy)
 

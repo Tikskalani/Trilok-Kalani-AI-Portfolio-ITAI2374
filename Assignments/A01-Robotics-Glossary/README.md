@@ -7,5 +7,3 @@
 **Result.** [A01_Glossary_Trilok_Kalani_ITAI2374.pdf](A01_Glossary_Trilok_Kalani_ITAI2374.pdf)
 
 **What I learned.** Tying every term to the PiDog made the abstract ones (feedback loop, kinematics, middleware) concrete before we had the robot running.
-
-[NEED: the glossary diagrams were drawn with matplotlib. If you still have that script, add it to a `code/` folder here]

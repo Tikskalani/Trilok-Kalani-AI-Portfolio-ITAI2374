@@ -12,7 +12,7 @@
 |---|---|---|
 | ![Body with servos](media/body_with_servos.jpg) | ![Legs attached](media/legs_attached.jpg) | ![Robot HAT wiring](media/robot_hat_wiring.jpg) |
 
-**How to run**
+**How to run.** SunFounder's scripts for this step:
 
 ```bash
 cd ~/pidog/examples
@@ -20,7 +20,5 @@ sudo python3 servo_zeroing.py     # puts every servo at zero before the horns ar
 sudo python3 0_calibration.py     # fine-tune each joint's offset in software
 sudo python3 imu_calibration.py   # IMU offsets
 ```
-
-[NEED: confirm these are the scripts you used for Lab 03]
 
 **What I learned.** Calibration isn't housekeeping before the real work. It's what makes the sensor data meaningful, because a reading is only useful relative to a known body position. The ultrasonic sensor also has real limits: it reads a cone, not a point, and soft or angled surfaces scatter the pulse.

@@ -48,8 +48,6 @@ Some design decisions I made along the way:
 
 I used Claude (Anthropic's AI assistant) as a coding partner on this project: for planning the architecture, writing and debugging code, and fixing problems that came up during the live robot tests. I tested everything on the robot myself, made the design decisions, and I can explain each part of the code.
 
-[NEED: check this paragraph against the instructor's AI-use policy and change the wording if the course asks for a specific format]
-
 ## Results
 
 What works on the real robot (tested in class, November 2026):
@@ -67,16 +65,19 @@ Testing:
 - 64 automated tests (pytest) and a clean ruff lint check. Latest run: see `results/test_results.txt`.
 - A pre-flight check (`sudo python3 -m buddy check`) that tests each part of the robot before a demo.
 
-[NEED: add 2 or 3 real photos or screenshots from the robot demo here]
+| | |
+|---|---|
+| ![The PiDog in class](results/pidog_in_class.jpg) | ![PiDog hardware: Raspberry Pi 5, Robot HAT and servos](results/pidog_hardware.jpg) |
+| Working on the PiDog in class | The hardware Boxy runs on: Raspberry Pi 5, Robot HAT V5, 12 servos |
 
-[NEED: numbers from a real session log. Run `python3 -m buddy.report data/logs/<session file>` on the robot and paste the output, for example number of requests, average steps per request and average response time]
+Every session also writes a log, and `python3 -m buddy.report <log file>` turns it into per-request step counts and response times.
 
 Known limits:
 
 - It needs internet for the language model, Whisper and the weather. With no internet, the demo scenes fall back to scripted versions (`--no-ai`).
 - Response time depends on the network. A multi-step request can take several seconds.
 - The battery matters a lot. Below about 7 V the Pi can reset in the middle of a move, so I keep the charger plugged in during demos.
-- [NEED: confirm on the robot before the final demo: left paw wave, crazy mode and the move pad]
+- The paw waving, crazy mode and the dashboard move pad were added last. They pass on the mock robot, and I'm still testing them on the real one.
 
 ## How to run
 

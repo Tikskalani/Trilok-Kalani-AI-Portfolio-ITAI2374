@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# secrets and runtime data (API key, classroom logs and photos)
+secret.py
+.env
+**/data/logs/
+**/data/snapshots/
+Capstone-Boxy/data/
+Capstone-Boxy/bin/

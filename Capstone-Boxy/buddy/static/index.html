@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}} Control Center</title>
+<style>
+  :root {
+    --bg: #0a0e14; --panel: #121821; --panel2: #18202b; --line: #263040; --text: #e8eef6; --muted: #8a97a8;
+    --blue: #4f9dff; --violet: #b18cff; --green: #3fd17a; --red: #ff5d5d; --orange: #ffa94d; --cyan: #33d1e0;
+    --yellow: #f2c94c; --pink: #ff7ac6; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 10% -10%, #14213a 0%, var(--bg) 55%) fixed;
+         color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+
+  /* ---------- top bar ---------- */
+  .top { display: flex; align-items: center; gap: 18px; padding: 12px 20px; border-bottom: 1px solid var(--line);
+         background: rgba(10,14,20,.7); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 4; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .orb { width: 38px; height: 38px; border-radius: 50%; position: relative; background: #2a3546; flex: none;
+         box-shadow: 0 0 0 0 rgba(79,157,255,.0); transition: background .3s; }
+  .orb::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: rgba(255,255,255,.85); }
+  .orb.idle { background: #3a4a60; }
+  .orb.listening { background: var(--green); animation: pulse 1.2s infinite; }
+  .orb.thinking { background: var(--violet); animation: pulse .9s infinite; }
+  .orb.acting { background: var(--blue); animation: pulse .7s infinite; }
+  .orb.speaking { background: var(--orange); animation: pulse .6s infinite; }
+  .orb.guarding { background: #2f6bff; animation: pulse 1.6s infinite; }
+  .orb.asleep { background: #5b4b8a; }
+  .orb.problem { background: var(--red); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+  .brand .sub { color: var(--muted); font-size: 13px; }
+  .gauges { display: flex; gap: 14px; flex-wrap: wrap; }
+  .gauge { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; min-width: 132px; }
+  .gauge small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; display: block; }
+  .gauge b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .meter { height: 5px; border-radius: 3px; background: #223044; margin-top: 4px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; border-radius: 3px; transition: width .6s, background .6s; }
+  .conn { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+  .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .mood { display: flex; align-items: center; gap: 10px; }
+  .mood .face { font-size: 30px; line-height: 1; }
+  .mood .lbl { font-weight: 700; text-transform: capitalize; min-width: 64px; }
+  .bars { display: grid; gap: 3px; width: 130px; }
+  .bars small { color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; }
+
+  /* ---------- layout ---------- */
+  .grid { display: grid; grid-template-columns: minmax(340px, 1.05fr) minmax(380px, 1.2fr) minmax(260px, .75fr);
+          gap: 16px; padding: 16px 20px 8px; height: calc(100vh - 170px); min-height: 560px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); display: flex;
+           flex-direction: column; min-height: 0; overflow: hidden; }
+  .panel h2 { margin: 0; padding: 10px 14px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+              color: var(--muted); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+  .panel h2 .right { margin-left: auto; text-transform: none; letter-spacing: 0; }
+  .col { display: grid; gap: 16px; min-height: 0; }
+  .col.left { grid-template-rows: 1.25fr 1fr; }
+  .col.right { display: flex; flex-direction: column; gap: 16px; overflow-y: auto; min-height: 0; padding-right: 2px; }
+  .col.right .panel { flex: none; }
+
+  /* camera */
+  .cam { flex: 1; position: relative; background: #000; display: grid; place-items: center; min-height: 0; }
+  .cam img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cam .off { color: var(--muted); text-align: center; padding: 24px; }
+  .cam .badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.55); padding: 4px 10px; border-radius: 999px;
+                font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .cam .badge .rec { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.2s infinite; }
+  .cam .guardline { position: absolute; inset: 0; border: 3px solid transparent; border-radius: 0; pointer-events: none; transition: border-color .3s; }
+  .cam.guard .guardline { border-color: #2f6bff; }
+  .cam.alert .guardline { border-color: var(--red); }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  /* gallery */
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 12px; overflow-y: auto; }
+  .empty { color: var(--muted); padding: 14px; font-size: 14px; }
+  .photo { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 12.5px; cursor: zoom-in; }
+  .photo.alert { border-color: var(--red); }
+  .photo img, .photo .noimg { width: 100%; height: 96px; object-fit: cover; display: grid; place-items: center; background: #05080c; color: var(--muted); }
+  .photo p { margin: 0; padding: 6px 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .photo .k { font-weight: 700; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); }
+  .photo.alert .k { color: var(--red); } .photo.selfie .k { color: var(--pink); }
+
+  /* conversation timeline */
+  #timeline { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .card.live { border-color: #3a5a8a; box-shadow: 0 0 0 1px #2c4c7c inset; }
+  .card .q { display: flex; gap: 8px; align-items: baseline; }
+  .card .q .who { color: var(--blue); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; flex: none; }
+  .card .q .txt { font-size: 16px; }
+  .card .meta { color: var(--muted); font-size: 12px; margin-left: auto; flex: none; font-variant-numeric: tabular-nums; }
+  .steps { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .steps li { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: start; font-size: 13.5px; }
+  .steps .ic { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #0a0e14; margin-top: 1px; }
+  .steps .run .ic { background: var(--violet); animation: pulse .9s infinite; }
+  .steps .ok .ic { background: var(--green); } .steps .bad .ic { background: var(--red); }
+  .steps .plan .ic { background: #3a4a60; color: var(--text); }
+  .steps code { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); word-break: break-word; }
+  .steps .t { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ans { margin-top: 8px; padding: 8px 10px; background: rgba(255,169,77,.08); border-left: 3px solid var(--orange);
+         border-radius: 6px; font-size: 15.5px; }
+  .ans .who { color: var(--orange); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; }
+  .sys { color: var(--muted); font-size: 13px; padding: 2px 4px; display: flex; gap: 8px; }
+  .sys.warn { color: var(--yellow); } .sys.err { color: var(--red); } .sys.guard { color: #7fa8ff; } .sys.alert { color: var(--red); font-weight: 700; }
+  .sys .t { font-variant-numeric: tabular-nums; flex: none; }
+
+  /* right column */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+  .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--muted); font-size: 11.5px; }
+  #spark { width: 100%; height: 56px; display: block; padding: 0 12px 10px; }
+  .ear { padding: 10px 12px; display: grid; gap: 6px; font-size: 13px; max-height: 150px; overflow-y: auto; }
+  .ear div { color: var(--muted); } .ear div b { color: var(--text); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; overflow-y: auto; align-content: flex-start; }
+  .chip { background: #1b2635; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; font-size: 13.5px; }
+  .chip:hover { border-color: var(--blue); }
+
+  /* bottom controls */
+  .controls { display: flex; gap: 8px; padding: 8px 20px 16px; flex-wrap: wrap; align-items: center; }
+  .btn { background: #1b2635; border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; cursor: pointer; }
+  .btn:hover { border-color: var(--muted); }
+  .btn kbd { font: 11px ui-monospace, monospace; color: var(--muted); margin-right: 6px; }
+  .btn.talk { background: #1f6feb; border-color: #4a8af4; font-weight: 700; }
+  .btn.stop { background: #a11d1d; border-color: #e04444; font-weight: 800; letter-spacing: .04em; }
+  .btn.on { border-color: var(--green); color: var(--green); }
+  form { display: flex; gap: 8px; flex: 1; min-width: 260px; }
+  input[type=text] { flex: 1; background: #0b111a; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+  input[type=text]:focus { outline: none; border-color: var(--blue); }
+
+  /* toasts and lightbox */
+  #toasts { position: fixed; right: 18px; bottom: 80px; display: grid; gap: 8px; z-index: 10; }
+  .toast { background: #1b2635; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 10px;
+           padding: 10px 14px; max-width: 360px; box-shadow: 0 8px 30px rgba(0,0,0,.4); animation: slide .25s ease-out; }
+  .toast.alert { border-left-color: var(--red); } .toast.warn { border-left-color: var(--yellow); } .toast.good { border-left-color: var(--green); }
+  @keyframes slide { from { transform: translateX(30px); opacity: 0; } }
+  #alertBanner { position: fixed; inset: 0; display: none; place-items: center; background: rgba(140,20,20,.45); z-index: 9; pointer-events: none; }
+  #alertBanner div { background: #8b1a1a; border: 2px solid #ff7b72; border-radius: 16px; padding: 22px 30px; max-width: 720px; text-align: center; font-size: 24px; font-weight: 800; }
+  #alertBanner small { display: block; font-size: 17px; font-weight: 500; margin-top: 8px; }
+  #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; place-items: center; z-index: 11; padding: 24px; cursor: zoom-out; }
+  #lightbox figure { margin: 0; max-width: 960px; } #lightbox img { max-width: 100%; max-height: 75vh; border-radius: 10px; display: block; }
+  #lightbox figcaption { margin-top: 10px; font-size: 16px; }
+
+  .pad { padding: 10px 12px 12px; display: grid; gap: 8px; }
+  .pad .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pad .row > span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; width: 46px; flex: none; }
+  .pad button { background: #1b2635; border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  .pad button:hover { border-color: var(--blue); }
+  .pad button.crazy { background: linear-gradient(90deg, #ff3d7f, #ffb03b, #3dd6ff, #9b5bff); color: #0a0e14; font-weight: 800; border: 0; }
+  .share-btn { background: #1b2635; border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  .share-btn:hover { border-color: var(--green); }
+  .role { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #1b2635; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; }
+  #share { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; place-items: center; z-index: 12; padding: 20px; }
+  #share .box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; max-width: 640px; width: 100%; }
+  #share h3 { margin: 0 0 6px; } #share p { color: var(--muted); margin: 4px 0 14px; font-size: 14px; }
+  .linkrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 6px 0 14px; }
+  .linkrow input { width: 100%; background: #0b111a; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: 13px ui-monospace, monospace; }
+  .qrwrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  #qr { background: #fff; padding: 10px; border-radius: 10px; min-width: 150px; min-height: 150px; display: grid; place-items: center; color: #333; font-size: 12px; }
+  body.viewer .control-only { display: none !important; }
+  @media (max-width: 1200px) { .grid { grid-template-columns: 1fr 1fr; height: auto; } .col.right { grid-column: 1 / -1; grid-template-rows: auto; grid-template-columns: 1fr 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; padding: 12px; } .col.right { grid-template-columns: 1fr; }
+    .col.left { grid-template-rows: 260px auto; } #timeline { max-height: 520px; } .conn { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="orb idle" id="orb" aria-hidden="true"></div>
+    <div><h1>{{NAME}} <span class="role" id="roleBadge"></span></h1><div class="sub" id="stateText">Idle</div></div>
+  </div>
+  <div class="gauges">
+    <div class="gauge"><small>Battery</small><b id="batt">--</b><div class="meter"><i id="battBar"></i></div></div>
+    <div class="gauge"><small>Distance ahead</small><b id="dist">--</b><div class="meter"><i id="distBar" style="background:var(--cyan)"></i></div></div>
+  </div>
+  <div class="mood" title="Mood">
+    <span class="face" id="moodFace">🙂</span><span class="lbl" id="moodLabel">--</span>
+    <div class="bars">
+      <small><span>Energy</span><span id="eNum">--</span></small><div class="meter"><i id="eBar" style="background:var(--yellow)"></i></div>
+      <small><span>Happiness</span><span id="hNum">--</span></small><div class="meter"><i id="hBar" style="background:var(--pink)"></i></div>
+    </div>
+  </div>
+  <div class="conn"><button class="share-btn" id="shareBtn">Share</button><span class="dot" id="connDot"></span><span id="connText">connecting</span></div>
+</header>
+
+<main class="grid">
+  <div class="col left">
+    <section class="panel">
+      <h2>Live camera <span class="right" id="camNote"></span></h2>
+      <div class="cam" id="cam">
+        <img id="camImg" alt="Live camera from the robot's nose">
+        <div class="badge"><span class="rec"></span><span>LIVE</span></div>
+        <div class="guardline"></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Photos <span class="right" id="photoCount"></span></h2>
+      <div id="gallery"><div class="empty">Photos appear here: ask "what do you see?", take a selfie, or start guard mode.</div></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Conversation and actions <span class="right"><button class="btn" id="clearBtn" style="padding:3px 10px;font-size:12px">Clear view</button></span></h2>
+    <div id="timeline" aria-live="polite"></div>
+  </section>
+
+  <div class="col right">
+    <section class="panel">
+      <h2>Session stats</h2>
+      <div class="stats">
+        <div class="stat"><b id="sReq">0</b><small>requests</small></div>
+        <div class="stat"><b id="sAvg">--</b><small>avg answer time</small></div>
+        <div class="stat"><b id="sTools">0</b><small>tool calls</small></div>
+        <div class="stat"><b id="sOk">--</b><small>tool success</small></div>
+        <div class="stat"><b id="sPhotos">0</b><small>photos</small></div>
+        <div class="stat"><b id="sAlerts">0</b><small>guard alerts</small></div>
+      </div>
+      <svg id="spark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-label="Answer times"></svg>
+    </section>
+    <section class="panel">
+      <h2>What the mic hears</h2>
+      <div class="ear" id="ear"><div>Nothing yet. Say "Hey {{NAME}}".</div></div>
+    </section>
+    <section class="panel control-only">
+      <h2>Move pad <span class="right" style="font-size:12px">instant, no AI</span></h2>
+      <div class="pad">
+        <div class="row"><span>Walk</span>
+          <button data-act='{"tool":"walk","args":{"direction":"forward","steps":2}}'>↑ Forward</button>
+          <button data-act='{"tool":"walk","args":{"direction":"backward","steps":2}}'>↓ Back</button>
+          <button data-act='{"tool":"walk","args":{"direction":"turn_left","steps":2}}'>↶ Left</button>
+          <button data-act='{"tool":"walk","args":{"direction":"turn_right","steps":2}}'>↷ Right</button></div>
+        <div class="row"><span>Pose</span>
+          <button data-act='{"tool":"do_move","args":{"name":"sit"}}'>Sit</button>
+          <button data-act='{"tool":"do_move","args":{"name":"stand"}}'>Stand</button>
+          <button data-act='{"tool":"do_move","args":{"name":"lie"}}'>Lie down</button>
+          <button data-act='{"tool":"do_move","args":{"name":"stretch"}}'>Stretch</button></div>
+        <div class="row"><span>Paws</span>
+          <button data-act='{"tool":"paw","args":{"side":"left","style":"wave"}}'>Wave left</button>
+          <button data-act='{"tool":"paw","args":{"side":"right","style":"wave"}}'>Wave right</button>
+          <button data-act='{"tool":"paw","args":{"side":"right","style":"raise","seconds":3}}'>Raise right</button>
+          <button data-act='{"tool":"paw","args":{"side":"right","style":"high_five"}}'>High five</button></div>
+        <div class="row"><span>Head</span>
+          <button data-act='{"tool":"look","args":{"yaw":60,"pitch":0}}'>◀ Look left</button>
+          <button data-act='{"tool":"look","args":{"yaw":0,"pitch":15}}'>Look up</button>
+          <button data-act='{"tool":"look","args":{"yaw":0,"pitch":0}}'>Center</button>
+          <button data-act='{"tool":"look","args":{"yaw":-60,"pitch":0}}'>Look right ▶</button></div>
+        <div class="row"><span>Fun</span>
+          <button data-act='{"tool":"do_move","args":{"name":"wag tail"}}'>Wag</button>
+          <button data-act='{"tool":"do_move","args":{"name":"bark"}}'>Bark</button>
+          <button data-act='{"tool":"do_move","args":{"name":"howling"}}'>Howl</button>
+          <button data-act='{"tool":"do_move","args":{"name":"push up"}}'>Push-up</button>
+          <button data-act='{"tool":"dance","args":{"seconds":10}}'>Dance</button>
+          <button data-act='{"tool":"zoomies","args":{}}'>Zoomies</button>
+          <button data-act='{"tool":"play_dead","args":{}}'>Play dead</button>
+          <button data-act='{"tool":"take_selfie","args":{}}'>Selfie</button>
+          <button class="crazy" data-act='{"tool":"crazy_mode","args":{}}'>CRAZY MODE</button></div>
+      </div>
+    </section>
+    <section class="panel control-only">
+      <h2>Quick commands <span class="right" style="font-size:12px">uses the AI</span></h2>
+      <div class="chips" id="chips"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="controls control-only">
+  <button class="btn" data-scene="1"><kbd>1</kbd>Introduce</button>
+  <button class="btn" data-scene="2"><kbd>2</kbd>What do you see?</button>
+  <button class="btn" data-scene="3"><kbd>3</kbd>Weather</button>
+  <button class="btn" data-scene="4"><kbd>4</kbd>Invent a trick</button>
+  <button class="btn" data-scene="5"><kbd>5</kbd>Guard mode</button>
+  <button class="btn" data-scene="6"><kbd>6</kbd>Goodbye</button>
+  <button class="btn" id="idleBtn" title="Idle moves on/off"><kbd>I</kbd>Idle moves</button>
+  <button class="btn talk" id="talkBtn"><kbd>Space</kbd>Talk</button>
+  <form id="cmd"><input type="text" id="text" placeholder="Type a command for {{NAME}} and press Enter" autocomplete="off"><button class="btn">Send</button></form>
+  <button class="btn stop" id="stopBtn"><kbd>Esc</kbd>STOP</button>
+</footer>
+
+<div id="share"><div class="box">
+  <h3>Share {{NAME}}</h3>
+  <p id="shareNote">Anyone on the same Wi-Fi as the robot can open these links.</p>
+  <b>Watch link</b> <span style="color:var(--muted);font-size:13px">(classmates: live camera, thoughts and photos, no control)</span>
+  <div class="linkrow"><input id="viewUrl" readonly value="{{VIEW_URL}}"><button class="share-btn" data-copy="viewUrl">Copy</button></div>
+  <div class="control-only"><b>Control link</b> <span style="color:var(--muted);font-size:13px">(full control: only for you or a teammate)</span>
+  <div class="linkrow"><input id="controlUrl" readonly value="{{CONTROL_URL}}"><button class="share-btn" data-copy="controlUrl">Copy</button></div></div>
+  <div class="qrwrap"><div id="qr">QR code</div><p style="max-width:300px">Classmates can scan this QR code with their phone camera to open the watch link.</p></div>
+  <div style="text-align:right;margin-top:12px"><button class="share-btn" id="shareClose">Close</button></div>
+</div></div>
+<div id="toasts"></div>
+<div id="alertBanner" role="alert"><div id="alertText"></div></div>
+<div id="lightbox"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+(() => {
+  "use strict";
+  const NAME = "{{NAME}}";
+  const ROLE = "{{ROLE}}";
+  if (ROLE === "viewer") document.body.classList.add("viewer");
+  if ("{{PUBLIC}}" === "yes") document.getElementById("shareNote").textContent = "Public link: works on any phone or laptop, on any Wi-Fi or mobile data. It stops working when Boxy stops.";
+  document.getElementById("roleBadge").textContent = ROLE === "viewer" ? "watching" : "control";
+  const token = new URLSearchParams(location.search).get("t") || "";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clock = (ts) => new Date((ts || Date.now() / 1000) * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const brief = (o, n = 140) => { let s; try { s = typeof o === "string" ? o : JSON.stringify(o); } catch { s = String(o); } return s && s.length > n ? s.slice(0, n - 1) + "…" : (s || ""); };
+
+  /* ---------------- camera ---------------- */
+  const camImg = $("camImg");
+  let camRetries = 0;
+  function startCamera() { camImg.src = `/cam?t=${encodeURIComponent(token)}&ts=${Date.now()}`; }  // relayed by the dashboard so it also works over the public https link
+  camImg.onload = () => { camRetries = 0; camImg.style.visibility = "visible"; $("camNote").textContent = ""; };
+  camImg.onerror = () => {
+    camRetries += 1;
+    camImg.style.visibility = "hidden";  // no broken-image icon while waiting
+    $("camNote").textContent = camRetries > 2 ? "camera not available (mock mode or camera off)" : "connecting to camera…";
+    if (camRetries <= 20) setTimeout(startCamera, Math.min(15000, 1500 * camRetries));
+  };
+  startCamera();
+
+  /* ---------------- status ---------------- */
+  const STATE = { wake: ["listening", "Listening"], listening: ["listening", "Listening"], heard: ["thinking", "Thinking"],
+    thinking: ["thinking", "Thinking"], tool_call: ["acting", "Acting"], speech: ["speaking", "Speaking"],
+    answer: ["idle", "Idle"], idle: ["idle", "Idle"], error: ["problem", "Problem"] };
+  let guarding = false, asleep = false;
+  function setState(kind) {
+    if (guarding && kind !== "guard_off") { $("orb").className = "orb guarding"; $("stateText").textContent = "Guarding the room"; return; }
+    const st = STATE[kind]; if (!st) return;
+    const [cls, label] = asleep && st[0] === "idle" ? ["asleep", "Asleep"] : st;
+    $("orb").className = "orb " + cls; $("stateText").textContent = label;
+  }
+  function setBattery(v) {
+    if (v == null) return;
+    $("batt").textContent = v.toFixed(2) + " V";
+    const pct = Math.max(0, Math.min(100, (v - 6.4) / (8.4 - 6.4) * 100));
+    const bar = $("battBar"); bar.style.width = pct + "%";
+    bar.style.background = v < 6.8 ? "var(--red)" : v < 7.4 ? "var(--yellow)" : "var(--green)";
+  }
+  function setDistance(d) {
+    if (d == null) return;
+    $("dist").textContent = d + " cm";
+    $("distBar").style.width = Math.max(4, Math.min(100, d / 200 * 100)) + "%";
+  }
+  const FACES = { excited: "🤩", happy: "😊", curious: "🧐", grumpy: "😠", sleepy: "😪", asleep: "😴" };
+  function setMood(ev) {
+    asleep = ev.label === "asleep";
+    $("moodFace").textContent = FACES[ev.label] || "🙂"; $("moodLabel").textContent = ev.label || "--";
+    $("eNum").textContent = ev.energy ?? "--"; $("hNum").textContent = ev.happiness ?? "--";
+    $("eBar").style.width = (ev.energy || 0) + "%"; $("hBar").style.width = (ev.happiness || 0) + "%";
+    if (asleep) setState("idle");
+  }
+
+  /* ---------------- stats ---------------- */
+  const stats = { req: 0, durations: [], tools: 0, ok: 0, photos: 0, alerts: 0 };
+  function drawStats() {
+    $("sReq").textContent = stats.req;
+    const d = stats.durations, avg = d.length ? d.reduce((a, b) => a + b, 0) / d.length : null;
+    $("sAvg").textContent = avg == null ? "--" : avg.toFixed(1) + "s";
+    $("sTools").textContent = stats.tools;
+    $("sOk").textContent = stats.tools ? Math.round(stats.ok / stats.tools * 100) + "%" : "--";
+    $("sPhotos").textContent = stats.photos; $("sAlerts").textContent = stats.alerts;
+    const svg = $("spark"), pts = d.slice(-24);
+    if (pts.length < 2) { svg.innerHTML = ""; return; }
+    const max = Math.max(...pts, 1), w = 300, top = 14, bottom = 44, dx = w / (pts.length - 1);
+    const xy = pts.map((v, i) => `${(i * dx).toFixed(1)},${(bottom - v / max * (bottom - top)).toFixed(1)}`);
+    svg.innerHTML = `<text x="0" y="10" fill="#8a97a8" font-size="10">answer time per request (max ${max.toFixed(1)}s)</text>` +
+      `<polyline fill="none" stroke="#4f9dff" stroke-width="2" points="${xy.join(" ")}"/>`;
+  }
+
+  /* ---------------- toasts, banner, lightbox ---------------- */
+  function toast(text, kind = "", ms = 4500) {
+    const el = document.createElement("div"); el.className = "toast " + kind; el.textContent = text;
+    $("toasts").appendChild(el); setTimeout(() => el.remove(), ms);
+    while ($("toasts").children.length > 4) $("toasts").firstChild.remove();
+  }
+  let bannerTimer = null;
+  function alertBanner(title, detail) {
+    $("alertText").innerHTML = `${esc(title)}<small>${esc(detail)}</small>`;
+    $("alertBanner").style.display = "grid"; $("cam").classList.add("alert");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => { $("alertBanner").style.display = "none"; $("cam").classList.remove("alert"); }, 4500);
+  }
+  $("lightbox").onclick = () => { $("lightbox").style.display = "none"; };
+
+  /* ---------------- gallery ---------------- */
+  function addPhoto(ev) {
+    const g = $("gallery"); const empty = g.querySelector(".empty"); if (empty) empty.remove();
+    const type = ev.photo_type || "view";
+    const card = document.createElement("div"); card.className = "photo " + type;
+    const label = type === "alert" ? "Guard alert" : type === "selfie" ? "Selfie" : "Saw";
+    const src = ev.file ? `/snap/${encodeURIComponent(ev.file)}?t=${encodeURIComponent(token)}` : "";
+    card.innerHTML = (src ? `<img src="${src}" alt="${esc(ev.description)}" loading="lazy">` : `<div class="noimg">simulated camera</div>`) +
+      `<p><span class="k">${label}</span><br>${esc(ev.description)}</p>`;
+    card.onclick = () => { if (!src) return; $("lbImg").src = src; $("lbCap").textContent = ev.description || ""; $("lightbox").style.display = "grid"; };
+    g.prepend(card);
+    while (g.children.length > 24) g.lastChild.remove();
+    $("photoCount").textContent = `${stats.photos} taken`;
+  }
+
+  /* ---------------- timeline ---------------- */
+  const timeline = $("timeline");
+  let card = null;       // the request being worked on
+  let stepsEl = null;
+  let pending = null;    // the running tool step
+  let visionCount = 0, visionEl = null;
+  const nearBottom = () => timeline.scrollHeight - timeline.scrollTop - timeline.clientHeight < 120;
+  function push(el) { const stick = nearBottom(); timeline.appendChild(el); while (timeline.children.length > 160) timeline.firstChild.remove(); if (stick) timeline.scrollTop = timeline.scrollHeight; }
+  function sys(text, kind, ts) { const el = document.createElement("div"); el.className = "sys " + (kind || ""); el.innerHTML = `<span class="t">${clock(ts)}</span><span>${text}</span>`; push(el); }
+  function newCard(ev) {
+    finishCard();
+    card = document.createElement("div"); card.className = "card live"; card.dataset.start = ev.ts;
+    card.innerHTML = `<div class="q"><span class="who">You</span><span class="txt">${esc(ev.text)}</span><span class="meta">${clock(ev.ts)}</span></div><ul class="steps"></ul>`;
+    stepsEl = card.querySelector(".steps"); pending = null; visionCount = 0; visionEl = null; push(card);
+  }
+  function ensureCard(ev) { if (!card) newCard({ ts: ev.ts, text: "(automatic)" }); }
+  function step(cls, icon, html, t) {
+    const li = document.createElement("li"); li.className = cls;
+    li.innerHTML = `<span class="ic">${icon}</span><span>${html}</span><span class="t">${t ?? ""}</span>`;
+    stepsEl.appendChild(li); if (nearBottom()) timeline.scrollTop = timeline.scrollHeight; return li;
+  }
+  function finishCard() { if (card) card.classList.remove("live"); card = null; stepsEl = null; pending = null; }
+  const TOOL_LABEL = { say: "Speak", do_move: "Move", walk: "Walk", look: "Turn head", get_status: "Check sensors",
+    describe_view: "Take a photo and look", find_color: "Look for a color", scan_for_color: "Scan for a color",
+    approach_color: "Walk to it", create_trick: "Invent a trick", do_trick: "Perform trick", list_tricks: "List tricks",
+    play_sound: "Sound", look_at_person: "Make eye contact", guard_room: "Guard mode", get_weather: "Live weather",
+    get_date_time: "Date and time", remember: "Remember", forget: "Forget", dance: "Dance", watch_me: "Follow your face",
+    set_reminder: "Set reminder", take_selfie: "Selfie", paw: "Paw", zoomies: "Zoomies", play_dead: "Play dead",
+    crazy_mode: "Crazy mode" };
+
+  /* ---------------- events ---------------- */
+  function handle(ev) {
+    setState(ev.kind);
+    switch (ev.kind) {
+      case "heard": stats.req++; newCard(ev); break;
+      case "plan": ensureCard(ev); step("plan", "…", esc(ev.text)); break;
+      case "tool_call": ensureCard(ev); stats.tools++;
+        pending = step("run", "", `<b>${esc(TOOL_LABEL[ev.tool] || ev.tool)}</b> <code>${esc(brief(ev.args, 110))}</code>`, "");
+        pending.dataset.tool = ev.tool; break;
+      case "tool_result": {
+        const r = ev.result || {}; const ok = r.ok !== false; if (ok) stats.ok++;
+        const { ok: _a, seconds, ...rest } = r;
+        if (!pending) { ensureCard(ev); pending = step("run", "", `<b>${esc(TOOL_LABEL[ev.tool] || ev.tool)}</b>`, ""); }
+        pending.className = ok ? "ok" : "bad";
+        pending.querySelector(".ic").textContent = ok ? "✓" : "!";
+        pending.querySelector(".t").textContent = seconds != null ? seconds + "s" : "";
+        pending.children[1].insertAdjacentHTML("beforeend", `<br><code>${esc(brief(rest, 160))}</code>`);
+        pending = null; break;
+      }
+      case "vision":
+        if (!stepsEl) break;
+        visionCount++;
+        if (!visionEl) visionEl = step("plan", "◉", "", "");
+        visionEl.children[1].innerHTML = `Camera checks: ${visionCount}` + (ev.found ? ` · <b>${ev.target === "person" ? "face found" : esc(ev.color || "") + " seen"}</b>` : "");
+        break;
+      case "speech":
+        // the say tool already shows its words; only show speech that happens inside other tools
+        if (card && !(pending && pending.dataset.tool === "say")) step("ok", "♪", `<i>“${esc(ev.text)}”</i>`);
+        break;
+      case "answer": {
+        ensureCard(ev);
+        const secs = ev.ts - Number(card.dataset.start || ev.ts);
+        if (secs > 0) stats.durations.push(secs);
+        const a = document.createElement("div"); a.className = "ans";
+        a.innerHTML = `<span class="who">${esc(NAME)}</span>${esc(ev.text)}`;
+        card.appendChild(a); card.querySelector(".meta").textContent = `${clock(card.dataset.start)} · ${secs.toFixed(1)}s`;
+        finishCard(); if (nearBottom()) timeline.scrollTop = timeline.scrollHeight; break;
+      }
+      case "photo": stats.photos++; addPhoto(ev); break;
+      case "alert": stats.alerts++; alertBanner("Intruder alert!", ev.description || ""); sys(`🚨 ${esc(ev.reason)}: ${esc(ev.description)}`, "alert", ev.ts); toast("Intruder alert: " + (ev.description || ""), "alert"); break;
+      case "guard":
+        guarding = ev.state === "on"; $("cam").classList.toggle("guard", guarding);
+        sys(guarding ? `🛡 Guard mode on for ${ev.minutes} min` : `🛡 Guard mode off (${ev.alerts} alerts, ${esc(ev.ended)})`, "guard", ev.ts);
+        if (!guarding) setState("guard_off");
+        break;
+      case "trick_saved": toast(`New trick saved: ${ev.name} (${(ev.steps || []).length} steps)`, "good"); break;
+      case "wake": sys(`👂 Wake word: “${esc(ev.heard)}”`, "", ev.ts); earLine(ev.heard, true); break;
+      case "overheard": earLine(ev.text, false); break;
+      case "touch": sys(`🐾 Head touched (${esc(ev.style)})`, "", ev.ts); break;
+      case "mode": sys(esc(ev.text), "", ev.ts);
+        if (typeof ev.idle_behaviors === "boolean") $("idleBtn").classList.toggle("on", ev.idle_behaviors);
+        break;
+      case "warning": sys(`${ev.where === "battery" ? "🔋" : "⚠️"} ${esc(ev.message)}`, "warn", ev.ts); toast(ev.message, "warn"); break;
+      case "error": sys(`⚠ ${esc(ev.message)}`, "err", ev.ts); if (ev.where !== "operator") toast(ev.message, "alert"); break;
+      case "mood": setMood(ev); break;
+      case "status": setBattery(ev.battery_v); setDistance(ev.distance_cm); break;
+      default: break;
+    }
+    drawStats();
+  }
+  function earLine(text, woke) {
+    const ear = $("ear"); if (ear.dataset.started !== "1") { ear.innerHTML = ""; ear.dataset.started = "1"; }
+    const el = document.createElement("div");
+    el.innerHTML = `${clock()} ${woke ? "<b>woke up:</b>" : "heard:"} “${esc(text)}”`;
+    ear.prepend(el); while (ear.children.length > 12) ear.lastChild.remove();
+  }
+
+  /* ---------------- live stream with reconnect ---------------- */
+  let es = null, retry = 0;
+  function connect() {
+    if (es) es.close();
+    timeline.innerHTML = ""; card = null; Object.assign(stats, { req: 0, durations: [], tools: 0, ok: 0, photos: 0, alerts: 0 });
+    $("gallery").innerHTML = '<div class="empty">Photos appear here: ask "what do you see?", take a selfie, or start guard mode.</div>';
+    es = new EventSource(`/events?t=${encodeURIComponent(token)}`);
+    es.onopen = () => { retry = 0; $("connDot").classList.add("ok"); $("connText").textContent = "connected"; };
+    es.onerror = () => {
+      $("connDot").classList.remove("ok"); $("connText").textContent = "reconnecting…";
+      if (es.readyState === EventSource.CLOSED) { retry++; setTimeout(connect, Math.min(10000, 1000 * retry)); }
+    };
+    es.onmessage = (m) => { try { handle(JSON.parse(m.data)); } catch (err) { console.warn("bad event", err); } };
+  }
+  connect();
+
+  /* ---------------- controls ---------------- */
+  async function post(path, payload = {}) {
+    try {
+      const r = await fetch(`/api/${path}`, { method: "POST", headers: { "Content-Type": "application/json", "X-Buddy-Token": token }, body: JSON.stringify(payload) });
+      if (!r.ok) toast(r.status === 403 ? "Not allowed: open the link with ?t=<token> from the terminal" : `Request failed (${r.status})`, "alert");
+    } catch { toast(`Cannot reach ${NAME}. Is the program still running?`, "alert"); }
+  }
+  document.querySelectorAll("[data-scene]").forEach((b) => b.addEventListener("click", () => post("scene", { key: b.dataset.scene })));
+  $("talkBtn").onclick = () => post("talk");
+  $("stopBtn").onclick = () => { post("stop"); toast("STOP sent", "alert", 2500); };
+  $("idleBtn").onclick = () => post("idle");
+  $("clearBtn").onclick = () => { timeline.innerHTML = ""; finishCard(); };
+  $("cmd").addEventListener("submit", (e) => {
+    e.preventDefault(); const input = $("text"); const v = input.value.trim();
+    if (v) { post("command", { text: v }); input.value = ""; }
+  });
+  document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => {
+    try { post("action", { ...JSON.parse(b.dataset.act), label: b.textContent.trim() }); }
+    catch { toast("Bad button setup", "alert"); }
+  }));
+  /* share dialog with QR code (QR needs internet on this laptop; links work without it) */
+  let qrDone = false;
+  $("shareBtn").onclick = () => {
+    $("share").style.display = "grid";
+    if (!qrDone && window.QRCode) { $("qr").innerHTML = ""; new window.QRCode($("qr"), { text: $("viewUrl").value, width: 150, height: 150 }); qrDone = true; }
+    else if (!window.QRCode) $("qr").textContent = "QR needs internet; use the link instead";
+  };
+  $("shareClose").onclick = () => { $("share").style.display = "none"; };
+  $("share").addEventListener("click", (e) => { if (e.target.id === "share") $("share").style.display = "none"; });
+  document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => {
+    const input = $(b.dataset.copy); input.select();
+    try { await navigator.clipboard.writeText(input.value); toast("Link copied", "good", 2000); }
+    catch { document.execCommand("copy"); toast("Link copied", "good", 2000); }
+  });
+  const QUICK = ["What's the weather today?", "What time is it?", "Take a selfie with us", "Look at me and follow my face",
+    "Dance for 10 seconds", "Tell us a fun fact about robots", "Let's play a riddle game", "My name is Trilok, remember that",
+    "What's my name?", "Remind me in 1 minute to smile", "Raise your right paw", "Do something crazy!",
+    "How is your battery?"];
+  for (const q of QUICK) { const c = document.createElement("button"); c.className = "chip"; c.textContent = q; c.onclick = () => post("command", { text: q }); $("chips").appendChild(c); }
+  document.addEventListener("keydown", (e) => {
+    if (ROLE === "viewer") return;
+    if (e.target.tagName === "INPUT") { if (e.key === "Escape") e.target.blur(); return; }
+    if (e.key >= "1" && e.key <= "6") post("scene", { key: e.key });
+    else if (e.key === " ") { e.preventDefault(); post("talk"); }
+    else if (e.key === "Escape") $("stopBtn").click();
+    else if (e.key.toLowerCase() === "i") post("idle");
+  });
+})();
+</script>
+</body>
+</html>

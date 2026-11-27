@@ -1,0 +1,5 @@
+# Laptop / mock mode and tests. On the PiDog, SunFounder's setup also installs
+# pidog, robot-hat, vilib and sunfounder-voice-assistant (not on PyPI as listed here).
+requests>=2.28
+pytest>=8
+ruff>=0.6

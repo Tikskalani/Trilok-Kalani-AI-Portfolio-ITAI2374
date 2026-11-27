@@ -1,0 +1,8 @@
+# Python packages this lab used on the PiDog (Raspberry Pi 5, Raspberry Pi OS 64-bit).
+# On the robot, install them with the setup steps in ../README.md: robot-hat and vilib
+# have install.py scripts that also set up drivers, so pip alone is not the full setup.
+robot_hat @ git+https://github.com/sunfounder/robot-hat.git@2.5.x
+vilib @ git+https://github.com/sunfounder/vilib.git
+pidog @ git+https://github.com/sunfounder/pidog.git
+# phone app control (installed with: sudo python3 setup.py install)
+sunfounder_controller @ git+https://github.com/sunfounder/sunfounder-controller.git

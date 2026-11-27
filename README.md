@@ -18,7 +18,7 @@ You say "hey Boxy" and give it a goal. A language model agent picks from 27 tool
 
 Results: tested on the real robot in class with voice commands, camera descriptions, live weather, memory, reminders and guard mode, backed by 64 automated tests.
 
-[Open the Capstone-Boxy folder](Capstone-Boxy)
+[Open the Final-Capstone-Boxy folder](Robotics-ITAI2374/Final-Capstone-Boxy)
 
 ## Labs
 
@@ -26,23 +26,23 @@ Each lab folder has my report, the commands to reproduce it, and what I learned.
 
 | Lab | What I did |
 |---|---|
-| [L01](Labs/L01-Assembly-and-Setup) | Finished the build and installed the robot software on the Raspberry Pi 5 |
-| [L02](Labs/L02-Kit-Assembly) | Assembled the kit and did a first calibration pass |
-| [L03-L04](Labs/L03-L04-Calibration-and-Sensors) | Servo zeroing one joint at a time, then brought up the camera, ultrasonic, IMU, touch and sound sensors |
-| [L05-L06](Labs/L05-L06-Autonomous-Behaviors-and-Remote-Control) | Sensor-driven behaviors, then remote control from a phone app over a Flask and MJPEG server on the Pi |
-| [L07](Labs/L07-Balance-and-IMU) | Balance with the IMU: closed loop vs open loop motion, hysteresis in pick-up detection |
-| [L08](Labs/L08-Computer-Vision-Face-Track) | Person tracking with vilib: centering loop, dead zone, sound plus vision fusion |
-| [L09-L10](Labs/L09-L10-Face-Tracking-and-Navigation) | Vision-guided greeting and an obstacle course using camera and ultrasonic together |
-| [L11-L12](Labs/L11-L12-Voice-and-LLM-Agents) | Text to speech, speech to text and wake word, then local vs cloud LLMs driving the robot |
+| [L01](Robotics-ITAI2374/L01-Assembly-and-Setup) | Finished the build and installed the robot software on the Raspberry Pi 5 |
+| [L02](Robotics-ITAI2374/L02-Kit-Assembly) | Assembled the kit and did a first calibration pass |
+| [L03-L04](Robotics-ITAI2374/L03-L04-Calibration-and-Sensors) | Servo zeroing one joint at a time, then brought up the camera, ultrasonic, IMU, touch and sound sensors |
+| [L05-L06](Robotics-ITAI2374/L05-L06-Autonomous-Behaviors-and-Remote-Control) | Sensor-driven behaviors, then remote control from a phone app over a Flask and MJPEG server on the Pi |
+| [L07](Robotics-ITAI2374/L07-Balance-and-IMU) | Balance with the IMU: closed loop vs open loop motion, hysteresis in pick-up detection |
+| [L08](Robotics-ITAI2374/L08-Computer-Vision-Face-Track) | Person tracking with vilib: centering loop, dead zone, sound plus vision fusion |
+| [L09-L10](Robotics-ITAI2374/L09-L10-Face-Tracking-and-Navigation) | Vision-guided greeting and an obstacle course using camera and ultrasonic together |
+| [L11-L12](Robotics-ITAI2374/L11-L12-Voice-and-LLM-Agents) | Text to speech, speech to text and wake word, then local vs cloud LLMs driving the robot |
 
 ## Assignments
 
 | | |
 |---|---|
-| [A01](Assignments/A01-Robotics-Glossary) | Robotics glossary, 26 terms with PiDog examples |
-| [A02](Assignments/A02-Robot-Sensors-Boston-Dynamics-Spot) | Sensors and actuators of Boston Dynamics Spot |
-| [A03](Assignments/A03-Raspberry-Pi-5-Hardware) | Raspberry Pi 5 hardware (report plus group presentation) |
-| [A04](Assignments/A04-Robot-HAT-Hardware) | Robot HAT V5 hardware (report plus group presentation) |
+| [A01](Robotics-ITAI2374/A01-Robotics-Glossary) | Robotics glossary, 26 terms with PiDog examples |
+| [A02](Robotics-ITAI2374/A02-Robot-Sensors-Boston-Dynamics-Spot) | Sensors and actuators of Boston Dynamics Spot |
+| [A03](Robotics-ITAI2374/A03-Raspberry-Pi-5-Hardware) | Raspberry Pi 5 hardware (report plus group presentation) |
+| [A04](Robotics-ITAI2374/A04-Robot-HAT-Hardware) | Robot HAT V5 hardware (report plus group presentation) |
 
 ## Midterm
 
@@ -57,12 +57,16 @@ The midterm covered everything from assembly and calibration through sensor-driv
 
 ## Repository layout
 
+This is a single comprehensive repo (Option A in the assignment): one course folder, with one folder per project inside it.
+
 ```
 Trilok-Kalani-AI-Portfolio-ITAI2374/
-├── README.md            this page
-├── Capstone-Boxy/       final project: code, tests, setup guide, results
-├── Labs/                one folder per lab: report, commands, photos
-└── Assignments/         written assignments and the code for their figures
+├── README.md                       overview and navigation (this page)
+└── Robotics-ITAI2374/              course folder
+    ├── README.md                   course overview, project list, robot setup
+    ├── Final-Capstone-Boxy/        README, code (buddy/, tests/), requirements.txt, docs/, results/
+    ├── L01-... to L11-L12-.../     one folder per lab: README, requirements.txt, results/
+    └── A01-... to A04-.../         one folder per assignment: README, code/, requirements.txt, results/
 ```
 
 ## Contact

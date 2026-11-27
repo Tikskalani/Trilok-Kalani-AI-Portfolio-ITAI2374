@@ -11,5 +11,5 @@ secret.py
 .env
 **/data/logs/
 **/data/snapshots/
-Capstone-Boxy/data/
-Capstone-Boxy/bin/
+**/Final-Capstone-Boxy/data/
+**/Final-Capstone-Boxy/bin/

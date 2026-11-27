@@ -13,4 +13,6 @@ cd ~/pidog/examples
 sudo python3 1_wake_up.py
 ```
 
+**Data.** No dataset. The robot's own hardware and the SunFounder libraries are the only inputs.
+
 **What I learned.** Debugging a robot starts with deciding which layer is at fault. I assumed the bad walk was a software problem, but it was my calibration. A joint a few degrees off at rest becomes a visible limp once the robot walks.

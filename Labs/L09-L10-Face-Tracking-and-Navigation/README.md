@@ -26,4 +26,6 @@ sudo python3 3_patrol.py
 sudo python3 12_app_control.py
 ```
 
+**Data.** No stored dataset. Camera, ultrasonic, touch and sound direction readings were used live, and the obstacle course was set up in the classroom.
+
 **What I learned.** In our setup the sensors measured and we made the decisions. An autonomous version needs the same split, with code making the choices we were making on the phone. That idea is what my capstone does with an LLM agent.

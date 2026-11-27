@@ -23,4 +23,6 @@ cd ~/pidog/examples
 sudo python3 10_balance.py    # W/S walk, A/D turn, R/F raise or lower the body
 ```
 
+**Data.** No stored dataset. The IMU's accelerometer and gyroscope readings are used live inside the examples (1 G is about -16384 raw on the x axis).
+
 **What I learned.** The difference between open loop motion (Push Up and Wake Up send positions and assume they worked) and closed loop control (Balance keeps measuring and correcting). Raw IMU data is noisy and mixes gravity with motion, so it needs thresholds and hysteresis before it can drive a decision.

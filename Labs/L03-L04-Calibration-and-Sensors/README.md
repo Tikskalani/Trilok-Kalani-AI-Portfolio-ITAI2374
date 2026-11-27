@@ -21,4 +21,6 @@ sudo python3 0_calibration.py     # fine-tune each joint's offset in software
 sudo python3 imu_calibration.py   # IMU offsets
 ```
 
+**Data.** No dataset. Calibration offsets are saved on the robot by SunFounder's scripts, and sensor readings were checked live (hand at known distances, tilting the chassis). Photos are in `media/`.
+
 **What I learned.** Calibration isn't housekeeping before the real work. It's what makes the sensor data meaningful, because a reading is only useful relative to a known body position. The ultrasonic sensor also has real limits: it reads a cone, not a point, and soft or angled surfaces scatter the pulse.

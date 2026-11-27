@@ -19,4 +19,6 @@ cd ~/pidog/examples
 sudo python3 7_face_track.py
 ```
 
+**Data.** No dataset or training. Person detection runs live on 640x480 camera frames using vilib's built-in detector, and no images were saved.
+
 **What I learned.** Almost every vision-guided robot runs the same loop: capture, detect, measure the error, move to reduce it. Small details like the dead zone, the angle limits and a once-per-sighting flag are a line or two each, but without them the behavior looks broken. I reused this sound-then-vision idea in my capstone, where Boxy turns toward the voice that said its name.

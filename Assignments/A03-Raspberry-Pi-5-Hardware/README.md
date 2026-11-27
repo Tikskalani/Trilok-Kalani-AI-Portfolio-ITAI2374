@@ -14,9 +14,11 @@
 **How to run the figure code**
 
 ```bash
-pip install matplotlib
+pip install -r requirements.txt
 cd results
 python ../code/board_figure.py    # writes fig_pi5.png
 ```
+
+**Data.** No dataset. Specs come from the Raspberry Pi 5 documentation, cited in the report. The figure is drawn from values typed into the script.
 
 **What I learned.** The Pi 5's GPIO goes through the new RP1 chip and only works at 3.3 V, so the Pi can't drive servos or read analog sensors by itself. That's why the Robot HAT (A04) exists.

@@ -23,4 +23,6 @@ cd ~/pidog/examples
 sudo python3 12_app_control.py      # then connect with the SunFounder Controller app on the same Wi-Fi
 ```
 
-**What I learned.** Remote control is a client and server problem as much as a robotics one: discovery, latency, video bandwidth and who is allowed to connect. The app's stream has no login at all, which is fine on a lab bench but not anywhere else. I added watch-only and control links to my capstone dashboard because of this. Also, only one process can drive the hardware at a time, so the autostart service has to be disabled before running anything else.
+**Data.** No stored dataset. The robot streams live camera frames (MJPEG on port 9000) and ultrasonic readings to the app. Nothing was recorded.
+
+**What I learned.** Remote control is a client and server problem as much as a robotics one: discovery, latency, video bandwidth and who is allowed to connect. The app's stream has no login at all, which is fine on a lab bench but not anywhere else. My capstone dashboard needs a password link, and classmates get a separate watch-only link. Also, only one process can drive the hardware at a time, so the autostart service has to be disabled before running anything else.

@@ -24,4 +24,6 @@ sudo python3 19_voice_active_dog_ollama.py
 sudo python3 20_voice_active_dog_gpt.py
 ```
 
+**Data.** No dataset. Speech recognition used the pretrained `vosk-model-small-en-us-0.15`, local LLMs were pulled with Ollama (`llama3.2:1b`, `llama3.2:3b`), and cloud calls went to the OpenAI API with my own key, which is kept in `secret.py` and never committed.
+
 **What I learned.** The one-shot `ACTIONS:` design has a real weakness: the model never finds out whether its actions worked, and it can't look anything up. That's the problem my capstone, [Boxy](../../Capstone-Boxy), solves with function calling and tool results.

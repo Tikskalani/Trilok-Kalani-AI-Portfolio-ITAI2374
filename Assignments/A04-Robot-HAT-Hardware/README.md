@@ -14,9 +14,11 @@
 **How to run the figure code**
 
 ```bash
-pip install matplotlib
+pip install -r requirements.txt
 cd results
 python ../code/board_figure.py    # writes fig_hat.png
 ```
+
+**Data.** No dataset. Specs come from SunFounder's Robot HAT V5 documentation, cited in the report. The figure is drawn from values typed into the script.
 
 **What I learned.** The HAT's microcontroller keeps the servo pulses going, so the Pi only sends target angles over I2C. The HAT also powers both boards from the two 18650 batteries, which is why a low battery can reset the whole robot. I ran into exactly that later in Lab 11.

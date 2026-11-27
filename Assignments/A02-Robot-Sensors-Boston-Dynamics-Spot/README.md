@@ -11,9 +11,11 @@
 **How to run the figure code**
 
 ```bash
-pip install matplotlib
+pip install -r requirements.txt
 cd results
 python ../code/pipeline_figure.py    # writes pipeline.png
 ```
+
+**Data.** No dataset. Specs come from Boston Dynamics' published information about Spot. The figure is drawn from values typed into the script.
 
 **What I learned.** Spot's built-in sensing is mostly for walking safely. The sensors that do the actual job (inspection) are separate payloads, which is a useful way to think about any robot design.
